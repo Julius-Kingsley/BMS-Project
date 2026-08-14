@@ -1,6 +1,10 @@
 package com.app.controller;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -43,6 +47,33 @@ public class BankController {
 		Account deposit = bsi.deposit(accNo, amount);
 		
 		return deposit;
+		
+	}
+	
+	@GetMapping("/getAll")
+	public List<Account> getAllAccounts() 
+	{
+		List<Account> list = bsi.getAllAccounts();
+		
+		return list;
+	}
+	
+	@DeleteMapping("/delete/{acc}")
+	public List<Account> deleteByAccount(@PathVariable("acc") long accNo)
+	{
+		
+		List<Account> list = bsi.deleteByAccount(accNo);
+		
+		return list;
+		
+	}
+	
+	@GetMapping("/findId/{acc}")
+	public Account findByAccountNo(@PathVariable("acc") long accNo)
+	{
+		Account account = bsi.findByAccountNo(accNo);
+		
+		return account;
 		
 	}
 }

@@ -1,5 +1,6 @@
 package com.app.service;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -68,5 +69,41 @@ public class BankService implements BankServiceI {
 		
 		return null;
 	}
+	
+	@Override
+	public List<Account> getAllAccounts() 
+	{
+		List<Account> all = (List<Account>) bri.findAll();
+		
+		return all;
+	}
+	
+
+	@Override
+	public List<Account> deleteByAccount(long accNo) 
+	{
+		bri.deleteById(accNo);
+		
+		List<Account> all = (List<Account>) bri.findAll();
+		
+		return all;
+	}
+
+	@Override
+	public Account findByAccountNo(long accNo) 
+	{
+		Optional<Account> op = bri.findById(accNo);
+		
+		if(op.isPresent())
+		{
+			Account account = op.get();
+			
+			return account;
+		}
+		
+		return null;
+	}
+
+	
 
 }
