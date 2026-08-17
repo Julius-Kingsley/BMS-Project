@@ -56,6 +56,7 @@ public class BankController {
 		List<Account> list = bsi.getAllAccounts();
 		
 		return list;
+		
 	}
 	
 	@DeleteMapping("/delete/{acc}")
